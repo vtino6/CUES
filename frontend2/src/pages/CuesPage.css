@@ -1,0 +1,212 @@
+.cues-page {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  min-height: calc(100vh - 80px);
+  padding-bottom: 32px;
+}
+
+.cues-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.cues-header-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cue-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}
+
+.cues-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unread-badge {
+  background: #ef4444;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.session-selector {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.session-selector label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.session-selector select {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.cues-loading,
+.cues-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.cues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cue-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.cue-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+.cue-card.unread {
+  border-left: 4px solid #6366f1;
+  background: #f0f4ff;
+}
+
+.cue-card.read {
+  opacity: 0.8;
+}
+
+.cue-icon-logo {
+  width: 40px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.cue-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cue-type {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.cue-time {
+  font-size: 14px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.cue-message {
+  font-size: 14px;
+  color: #374151;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cue-session-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.cue-session-code {
+  font-weight: 600;
+  color: #6366f1;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.cue-play-name {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.cue-scene {
+  font-size: 12px;
+  color: #6366f1;
+  font-weight: 500;
+  padding: 4px 8px;
+  background: #e0e7ff;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.cue-read-receipts {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.unread-indicator {
+  display: inline-block;
+  background: #6366f1;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 4px;
+  width: fit-content;
+}
+

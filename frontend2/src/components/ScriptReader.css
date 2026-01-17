@@ -1,0 +1,684 @@
+/* Zen Reading Experience - Script Reader */
+
+.zen-reader {
+  position: relative;
+  padding: 0;
+  background: transparent;
+}
+
+/* Scene Indicator - Top Right - Always Visible */
+.zen-scene-indicator {
+  position: fixed;
+  top: 80px; /* Below tab navigation */
+  right: 80px; /* Position to the left of menu button */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 10px 18px;
+  border-radius: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  z-index: 150; /* Above tab bar (100) */
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.2s ease;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.zen-scene-indicator:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.zen-scene-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  letter-spacing: 0.5px;
+}
+
+.zen-scene-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.zen-scene-btn {
+  background: transparent;
+  border: none;
+  color: #6366f1;
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.zen-scene-btn:hover:not(:disabled) {
+  background: #f0f4ff;
+}
+
+.zen-scene-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Scene Selector Dropdown */
+.zen-scene-selector-dropdown {
+  position: fixed;
+  top: 140px; /* Position below scene indicator */
+  right: 80px; /* Align with scene indicator */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 200;
+  min-width: 320px;
+  max-width: 400px;
+  max-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.zen-scene-selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f7fafc;
+}
+
+.zen-scene-selector-header span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  letter-spacing: 0.5px;
+}
+
+.zen-close-btn {
+  background: transparent;
+  border: none;
+  color: #718096;
+  font-size: 24px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.zen-close-btn:hover {
+  background: #edf2f7;
+  color: #4a5568;
+}
+
+.zen-scene-list {
+  overflow-y: auto;
+  max-height: 400px;
+  padding: 8px;
+}
+
+.zen-scene-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.zen-scene-item:hover {
+  background: #f7fafc;
+}
+
+.zen-scene-item.active {
+  background: #eef2ff;
+  border-left: 3px solid #6366f1;
+}
+
+.zen-scene-item-number {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6366f1;
+  min-width: 32px;
+  text-align: center;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.zen-scene-item.active .zen-scene-item-number {
+  background: #6366f1;
+  color: white;
+}
+
+.zen-scene-item-text {
+  font-size: 14px;
+  color: #4a5568;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zen-scene-item.active .zen-scene-item-text {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.zen-scene-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.zen-scene-list::-webkit-scrollbar-track {
+  background: #f7fafc;
+}
+
+.zen-scene-list::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.zen-scene-list::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Scene Title - Subtle */
+.zen-scene-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #a0aec0;
+  margin: 0 0 48px 0;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.zen-scene-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Controls - Bottom Center */
+.zen-controls {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.zen-controls.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+
+.zen-control-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zen-nav-btn {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  color: #4a5568;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zen-nav-btn:hover:not(:disabled) {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+  color: #6366f1;
+}
+
+.zen-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.zen-line-counter {
+  font-size: 13px;
+  font-weight: 500;
+  color: #718096;
+  min-width: 60px;
+  text-align: center;
+}
+
+.zen-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4a5568;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.zen-toggle:hover {
+  background: #f7fafc;
+}
+
+.zen-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Speaker Indicator */
+.zen-speaker-indicator {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 50;
+}
+
+.zen-speaker-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.zen-your-turn {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* Script Content - Book/Manuscript Style */
+.zen-script-content {
+  max-width: 1000px;
+  margin: 60px auto 120px auto;
+  padding: 60px 80px 60px 100px; /* Extra left padding for cursor */
+  line-height: 1.8;
+  position: relative;
+  background: white; /* Pure white background */
+  border-radius: 4px;
+  box-shadow: 
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    0 8px 40px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  min-height: 600px;
+}
+
+/* Left margin area for annotations - pure white */
+.zen-script-content::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: white;
+  z-index: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Right margin area for notes - pure white */
+.zen-script-content::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: white;
+  z-index: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.zen-line {
+  margin-bottom: 32px;
+  padding: 0;
+  transition: all 0.2s ease;
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.zen-line.zen-current {
+  opacity: 1;
+}
+
+.zen-character-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.zen-dialogue {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #2d3748;
+  font-weight: 400;
+  margin-left: 24px;
+  max-width: 600px;
+}
+
+.zen-stage-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #718096;
+  font-style: italic;
+  margin-left: 0;
+  padding-left: 24px;
+  border-left: 2px solid #e2e8f0;
+}
+
+/* Highlighting */
+.zen-line.zen-my-line .zen-character-name {
+  color: #3b82f6;
+}
+
+.zen-line.zen-my-line .zen-dialogue {
+  background: rgba(59, 130, 246, 0.08);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.zen-line.zen-my-turn {
+  animation: zen-pulse 2s ease-in-out infinite;
+}
+
+.zen-line.zen-my-turn .zen-character-name {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.zen-line.zen-my-turn .zen-dialogue {
+  background: rgba(16, 185, 129, 0.12);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+@keyframes zen-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* Removed orange current line indicator - only using blue pacer cursor */
+
+/* Scene Marker for Directors */
+.zen-line.zen-scene-marker {
+  margin: 48px 0;
+  padding: 24px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.zen-line.zen-scene-marker .zen-stage-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #6366f1;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-left: none;
+  padding-left: 0;
+}
+
+/* Loading States */
+.script-reader-loading,
+.script-reader-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 20px;
+  color: #718096;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Annotation Styles */
+.zen-annotation-highlight {
+  background: #fef3c7;
+  padding: 2px 0;
+  border-radius: 2px;
+}
+
+.zen-annotation-underline {
+  text-decoration: underline;
+  text-decoration-color: #3b82f6;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.zen-comment-indicator {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  color: #6366f1;
+  cursor: help;
+}
+
+.zen-comments-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zen-comment-badge {
+  background: #e0e7ff;
+  color: #4f46e5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 300px;
+  cursor: help;
+}
+
+/* Edit Mode */
+.zen-edit-mode {
+  margin-top: 8px;
+}
+
+.zen-edit-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  border: 2px solid #6366f1;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  background: white;
+  color: #2d3748;
+}
+
+.zen-edit-textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.zen-edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.zen-save-btn,
+.zen-cancel-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.zen-save-btn {
+  background: #10b981;
+  color: white;
+}
+
+.zen-save-btn:hover {
+  background: #059669;
+}
+
+.zen-cancel-btn {
+  background: #f3f4f6;
+  color: #4a5568;
+}
+
+.zen-cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Vertical Cursor Guide - Side Line Indicator */
+.zen-pacer-cursor {
+  position: absolute;
+  left: 20px; /* Positioned within the left margin area */
+  width: 4px;
+  height: 1.8em; /* Match line height */
+  background: #3b82f6;
+  box-shadow: 
+    0 0 12px rgba(59, 130, 246, 0.8),
+    0 0 6px rgba(59, 130, 246, 0.6);
+  z-index: 100;
+  pointer-events: none;
+  /* No transition - position updates via requestAnimationFrame for smooth movement */
+  border-radius: 2px;
+  will-change: top; /* Optimize for smooth animation */
+}
+
+.zen-pacer-cursor::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 13px;
+  background: #3b82f6;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+  border: 2px solid white;
+}
+
+/* No line highlighting - just the smooth bar */
+
+.zen-pacer-toggle-btn {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  color: #4a5568;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zen-pacer-toggle-btn:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .script-zen-container {
+    padding: 40px 20px;
+  }
+
+  .zen-script-content {
+    padding: 20px 0 100px 0;
+  }
+
+  .zen-dialogue {
+    font-size: 16px;
+    margin-left: 16px;
+  }
+
+  .zen-controls {
+    bottom: 20px;
+    padding: 10px 20px;
+  }
+
+  .zen-upload-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+}

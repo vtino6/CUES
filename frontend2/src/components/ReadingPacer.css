@@ -1,0 +1,109 @@
+.reading-pacer {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 16px 24px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pacer-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pacer-btn {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.pacer-btn:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.pacer-btn.play-pause-btn {
+  background: #6366f1;
+  color: white;
+  border-color: #6366f1;
+}
+
+.pacer-btn.play-pause-btn:hover {
+  background: #4f46e5;
+}
+
+.pacer-speed-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pacer-speed-control label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.speed-slider {
+  width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  cursor: pointer;
+}
+
+.speed-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  cursor: pointer;
+  border: none;
+}
+
+.speed-display {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  min-width: 60px;
+}
+
+.pacer-progress {
+  font-size: 13px;
+  color: #6b7280;
+  padding-left: 16px;
+  border-left: 1px solid #e5e7eb;
+}
+
+
+
+
+

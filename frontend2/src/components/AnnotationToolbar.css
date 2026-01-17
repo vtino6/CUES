@@ -1,0 +1,65 @@
+.annotation-toolbar {
+  position: fixed;
+  display: flex;
+  gap: 4px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  z-index: 1000;
+  transform: translateX(-50%);
+}
+
+.toolbar-btn {
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #4a5568;
+}
+
+.toolbar-btn:hover {
+  background: #f3f4f6;
+}
+
+.toolbar-btn.highlight-btn:hover {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.toolbar-btn.underline-btn:hover {
+  background: #dbeafe;
+  color: #3b82f6;
+}
+
+.toolbar-btn.comment-btn:hover {
+  background: #e0e7ff;
+  color: #6366f1;
+}
+
+.toolbar-btn.edit-btn:hover {
+  background: #f0fdf4;
+  color: #10b981;
+}
+
+.toolbar-btn.close-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.toolbar-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+
+
+
+

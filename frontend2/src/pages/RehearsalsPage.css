@@ -1,0 +1,494 @@
+.rehearsals-page {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  min-height: calc(100vh - 80px);
+  padding-bottom: 32px;
+}
+
+/* Play Selector (same as CastingPage) */
+.play-selector-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.play-selector {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.play-selector h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+.play-selector > p {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0 0 32px 0;
+}
+
+.play-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.play-selector-card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  min-height: 140px;
+}
+
+.play-selector-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+.play-selector-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.play-selector-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 4px 0;
+}
+
+.play-selector-author {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.play-selector-empty {
+  padding: 40px;
+  color: #6b7280;
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Main Content */
+.rehearsals-main-content {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 200px);
+  max-height: calc(100vh - 200px);
+  overflow: hidden;
+}
+
+.rehearsals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-left h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rehearsals-count {
+  background: #f59e0b;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: fit-content;
+}
+
+.add-rehearsal-btn {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+}
+
+.add-rehearsal-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
+}
+
+.play-badge {
+  background: #6366f1;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.change-play-btn {
+  background: transparent;
+  border: 2px solid #e5e7eb;
+  color: #6b7280;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.change-play-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #f0f4ff;
+}
+
+/* Daily Cards */
+.rehearsals-cards-container {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Show max 2 rows (6 cards in 3 columns) = ~400px card height * 2 + gap + padding */
+  max-height: calc(2 * 400px + 24px + 64px);
+}
+
+.rehearsals-cards-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rehearsals-cards-container::-webkit-scrollbar-track {
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.rehearsals-cards-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.rehearsals-cards-container::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.rehearsals-cards-list {
+  display: grid;
+  grid-template-columns: repeat(3, 380px);
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  justify-content: center;
+}
+
+@media (max-width: 1400px) {
+  .rehearsals-cards-list {
+    grid-template-columns: repeat(2, 380px);
+  }
+}
+
+@media (max-width: 900px) {
+  .rehearsals-cards-list {
+    grid-template-columns: 380px;
+  }
+}
+
+.rehearsal-day-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+}
+
+.rehearsal-day-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.rehearsal-day-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.day-icon {
+  font-size: 20px;
+}
+
+.day-date {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  letter-spacing: -0.3px;
+}
+
+.rehearsal-day-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.rehearsal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  padding-top: 12px;
+  border-bottom: 1px solid #f5f5f5;
+  min-width: 0; /* Allow flex items to shrink below content size */
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.rehearsal-item:last-child {
+  border-bottom: none;
+}
+
+.rehearsal-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rehearsal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rehearsal-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0; /* Allow flex items to shrink */
+}
+
+.rehearsal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.edit-rehearsal-btn,
+.delete-rehearsal-btn {
+  background: transparent;
+  border: 2px solid #e5e7eb;
+  color: #6b7280;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.edit-rehearsal-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #f0f4ff;
+}
+
+.delete-rehearsal-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.delete-rehearsal-btn-top {
+  position: absolute;
+  top: -70px;
+  right: -10px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  font-weight: 300;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+  line-height: 1;
+  z-index: 10;
+}
+
+.delete-rehearsal-btn-top:hover {
+  opacity: 1;
+  background: #fee2e2;
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+.rehearsal-time {
+  font-size: 15px;
+  font-weight: 500;
+  color: #6366f1;
+  letter-spacing: 0.2px;
+}
+
+.rehearsal-separator {
+  font-size: 15px;
+  color: #9ca3af;
+  font-weight: 300;
+}
+
+.rehearsal-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  flex: 1;
+  min-width: 0; /* Allow text to wrap */
+  max-width: 100%;
+}
+
+.rehearsal-location {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin-left: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.empty-rehearsals-cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #9ca3af;
+  padding: 60px 20px;
+}
+
+.empty-rehearsals-cards .empty-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 20px;
+  opacity: 0.4;
+}
+
+.empty-rehearsals-cards p {
+  margin: 0;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.empty-rehearsals-cards .empty-subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+
+@media (max-width: 1024px) {
+  .rehearsals-main-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .rehearsals-sidebar {
+    max-height: 400px;
+  }
+}
+
+/* Highlight for cue navigation */
+.rehearsal-item.highlight-notes {
+  animation: highlightPulse 2s ease-in-out;
+  border: 2px solid #6366f1;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+@keyframes highlightPulse {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: #f0f4ff;
+  }
+}
+

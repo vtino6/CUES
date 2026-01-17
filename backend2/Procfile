@@ -1,0 +1,3 @@
+web: java -Xmx3072m -Xms2048m -XX:+UseG1GC -jar target/*.jar
+
+
